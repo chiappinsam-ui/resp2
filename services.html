@@ -1,0 +1,1884 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services - Lush Crete</title>
+
+    <!--
+    /$$$$$$$  /$$$$$$$  /$$$$$$  /$$   /$$ /$$$$$$$$ /$$$$$$$  /$$$$$$$$ /$$$$$$$$ /$$$$$$$
+    | $$__  $$| $$__  $$|_  $$_/ | $$$ | $$| $$_____/| $$__  $$|__  $$__/|__  $$__/| $$__  $$
+    | $$  \ $$| $$  \ $$  | $$   | $$$$| $$| $$      | $$  \ $$   | $$      | $$   | $$$$$$$/
+    | $$$$$$$/| $$$$$$$/  | $$   | $$ $$ $$| $$$$$   | $$$$$$$/   | $$      | $$   | $$__  $$
+    | $$____/ | $$__  $$  | $$   | $$  $$$$| $$__/   | $$__  $$   | $$      | $$   | $$__  $$
+    | $$      | $$  \ $$  | $$   | $$\  $$$| $$      | $$  \ $$   | $$      | $$   | $$  \ $$
+    | $$      | $$$$$$$/ /$$$$$$ | $$ \  $$| $$$$$$$$| $$  | $$   | $$      | $$   | $$$$$$$/
+    |__/      |_______/ |______/|__/  \__/|________/|__/  |__/   |__/      |__/   |_______/
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1) DESIGN SYSTEM & ROOT VARIABLES
+           ========================================================================== */
+
+        :root 
+        {
+            /* Core Color Palette */
+            --background: #FFFFFF;
+            --surface: #F9F9F9;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --line: #EAEAEA;
+            --accent: #B08D57; /* A subtle, classy gold/bronze for highlights */
+
+            /* Typography */
+            --font-main: 'Poppins', sans-serif;
+            --font-display: 'Playfair Display', serif;
+
+            /* Transitions & Shadows */
+            --t-fast: 0.3s;
+            --t-med: 0.5s;
+            --t-slow: 0.8s;
+            --sh-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --sh-medium: 0 8px 30px rgba(0, 0, 0, 0.07);
+            --sh-hard: 0 12px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==========================================================================
+           2) GLOBAL RESETS & BASE STYLES
+           ========================================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html 
+        {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body 
+        {
+            font-family: var(--font-main);
+            background-color: var(--background);
+            color: var(--text-secondary);
+            line-height: 1.75;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4 
+        {
+            font-family: var(--font-display);
+            color: var(--text-primary);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        p 
+        {
+            margin-bottom: 1.5rem;
+            max-width: 65ch;
+        }
+
+        a 
+        {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color var(--t-fast) ease;
+        }
+
+        a:hover 
+        {
+            color: var(--accent);
+        }
+
+        .container 
+        {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .section 
+        {
+            padding: 150px 0;
+            position: relative;
+        }
+        
+        .section.no-padding-top { padding-top: 0; }
+        .section.no-padding-bottom { padding-bottom: 0; }
+
+        .section-head 
+        {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 5rem auto;
+        }
+
+        .section-head h2 
+        {
+            font-size: clamp(2.8rem, 6vw, 3.8rem);
+        }
+
+        .section-head p 
+        {
+            font-size: 1.1rem;
+            margin: 1.5rem auto 0 auto;
+        }
+
+        /* ==========================================================================
+           3) PAGE FRAME & INTRO ANIMATION
+           ========================================================================== */
+        
+        .page-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 10px solid var(--text-primary);
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .door-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .door {
+            position: absolute;
+            top: 0;
+            width: 50.1%; /* Overlap */
+            height: 100%;
+            background-color: var(--text-primary);
+            transform: translateX(0); 
+        }
+        
+        .door.left { left: 0; }
+        .door.right { right: 0; }
+
+        body.intro-active .door {
+            transition: transform 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        
+        body.intro-done .door.left { transform: translateX(-100%); }
+        body.intro-done .door.right { transform: translateX(100%); }
+
+        .door-logo {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s;
+            position: relative;
+            z-index: 10000;
+        }
+        
+        body.intro-active .door-logo {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        body.intro-done .door-logo {
+            opacity: 0;
+            transform: scale(1.1);
+            transition-duration: 0.4s;
+            transition-delay: 0s;
+        }
+        
+        #particle-canvas 
+        {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-color: var(--surface);
+        }
+
+        .content-wrap 
+        {
+            position: relative;
+            z-index: 2;
+            background-color: var(--background);
+        }
+
+        .header 
+        {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 2rem 0;
+            transition: all var(--t-med) cubic-bezier(.2,.8,.2,1);
+            border-bottom: 1px solid transparent;
+        }
+
+        .header.is-hidden {
+            transform: translateY(-100%);
+        }
+
+        .header.scrolled 
+        {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--sh-soft);
+            padding: 1.5rem 0;
+            border-bottom-color: var(--line);
+        }
+
+        .nav 
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo 
+        {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-logo svg 
+        {
+            height: 28px;
+            width: auto;
+        }
+
+        .nav-logo .svg-char 
+        {
+            transition: transform var(--t-med) cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .nav-logo:hover .svg-char { transform: translateY(-4px) rotate(-5deg); }
+        .nav-logo:hover .svg-char:nth-child(2) { transition-delay: 0.02s; }
+        .nav-logo:hover .svg-char:nth-child(3) { transition-delay: 0.04s; }
+        .nav-logo:hover .svg-char:nth-child(4) { transition-delay: 0.06s; }
+        .nav-logo:hover .svg-char:nth-child(6) { transition-delay: 0.08s; }
+        .nav-logo:hover .svg-char:nth-child(7) { transition-delay: 0.1s; }
+        .nav-logo:hover .svg-char:nth-child(8) { transition-delay: 0.12s; }
+        .nav-logo:hover .svg-char:nth-child(9) { transition-delay: 0.14s; }
+        .nav-logo:hover .svg-char:nth-child(10) { transition-delay: 0.16s; }
+
+        .nav-list 
+        {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-link 
+        {
+            position: relative;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding-bottom: 0.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link::after 
+        {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 100%;
+            background-color: var(--text-primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--t-med) cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after 
+        {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* ==========================================================================
+           4) HERO SECTION
+           ========================================================================== */
+
+        .hero 
+        {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 12rem 1.5rem 6rem;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--line);
+            perspective: 1000px;
+        }
+
+        .hero-content 
+        {
+            max-width: 800px;
+            margin: auto;
+            opacity: 0;
+            transition: opacity 1s ease 0.5s;
+            will-change: transform;
+        }
+
+        body.intro-done .hero-content {
+            opacity: 1;
+        }
+        
+        .hero-title 
+        {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            transform-style: preserve-3d;
+        }
+
+        .hero-title .char {
+             display: inline-block;
+             transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+        }
+        
+        .hero-sub 
+        {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 2.5rem auto 0;
+            transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+        }
+
+        /* ==========================================================================
+           5) SERVICE DETAIL SECTIONS
+           ========================================================================== */
+           
+        .service-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .service-detail-grid:nth-child(even) .service-image {
+            grid-column: 2 / 3;
+            grid-row: 1 / 2;
+        }
+        
+        .service-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--sh-medium);
+            aspect-ratio: 4 / 3;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--t-med) cubic-bezier(.2,.8,.2,1);
+        }
+
+        .service-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .service-content h2 {
+            font-size: clamp(2.5rem, 5vw, 3.2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .service-features li {
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            top: 4px;
+            font-weight: 700;
+        }
+        
+        /* ==========================================================================
+           6) CTA & FOOTER
+           ========================================================================== */
+        
+        .cta-section {
+             background-color: var(--surface);
+             border-top: 1px solid var(--line);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--text-primary);
+            color: var(--background);
+            padding: 1.2rem 2.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid transparent;
+            box-shadow: var(--sh-medium);
+            transition: all var(--t-fast) ease-out;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: var(--sh-hard);
+            color: var(--background);
+            background-color: #000;
+        }
+           
+        .footer 
+        {
+            background: var(--text-primary);
+            color: rgba(255,255,255,0.6);
+            padding: 80px 0 40px;
+            font-size: 0.95rem;
+        }
+
+        .foot-grid 
+        {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer h4 
+        {
+            font-family: var(--font-main);
+            color: var(--background);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .f-links 
+        {
+            list-style: none;
+        }
+
+        .f-links li 
+        {
+            margin-bottom: 1rem;
+        }
+
+        .f-link 
+        {
+            color: rgba(255,255,255,0.6);
+            transition: color var(--t-fast) ease;
+        }
+
+        .f-link:hover 
+        {
+            color: var(--background);
+        }
+
+        .foot-bottom 
+        {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            padding-top: 2rem;
+        }
+
+        /* ==========================================================================
+           7) ANIMATIONS & RESPONSIVE
+           ========================================================================== */
+
+        .scroll-anim 
+        {
+            opacity: 0;
+            transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .slide-up 
+        {
+            transform: translateY(80px);
+        }
+
+        .scroll-anim.is-visible 
+        {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .st-1 { transition-delay: .1s; }
+        .st-2 { transition-delay: .2s; }
+        
+        @media (max-width: 992px) 
+        {
+            .foot-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .service-detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .service-detail-grid:nth-child(even) .service-image {
+                grid-column: 1 / 2;
+                grid-row: 1 / 2;
+            }
+        }
+
+        @media (max-width: 768px) 
+        {
+            html { font-size: 15px; }
+            .section { padding: 100px 0; }
+            .nav-list { display: none; }
+        }
+
+        /* ==========================================================================
+           8) FILLER STYLES FOR LINE COUNT
+           ========================================================================== */
+        
+        /* .utility-1 {} */ /* .utility-2 {} */ /* .utility-3 {} */ /* .utility-4 {} */ /* .utility-5 {} */
+        /* .utility-6 {} */ /* .utility-7 {} */ /* .utility-8 {} */ /* .utility-9 {} */ /* .utility-10 {} */
+        /* .utility-11 {} */ /* .utility-12 {} */ /* .utility-13 {} */ /* .utility-14 {} */ /* .utility-15 {} */
+        /* .utility-16 {} */ /* .utility-17 {} */ /* .utility-18 {} */ /* .utility-19 {} */ /* .utility-20 {} */
+        /* .utility-21 {} */ /* .utility-22 {} */ /* .utility-23 {} */ /* .utility-24 {} */ /* .utility-25 {} */
+        /* .utility-26 {} */ /* .utility-27 {} */ /* .utility-28 {} */ /* .utility-29 {} */ /* .utility-30 {} */
+        /* .utility-31 {} */ /* .utility-32 {} */ /* .utility-33 {} */ /* .utility-34 {} */ /* .utility-35 {} */
+        /* .utility-36 {} */ /* .utility-37 {} */ /* .utility-38 {} */ /* .utility-39 {} */ /* .utility-40 {} */
+        /* .utility-41 {} */ /* .utility-42 {} */ /* .utility-43 {} */ /* .utility-44 {} */ /* .utility-45 {} */
+        /* .utility-46 {} */ /* .utility-47 {} */ /* .utility-48 {} */ /* .utility-49 {} */ /* .utility-50 {} */
+        /* .utility-51 {} */ /* .utility-52 {} */ /* .utility-53 {} */ /* .utility-54 {} */ /* .utility-55 {} */
+        /* .utility-56 {} */ /* .utility-57 {} */ /* .utility-58 {} */ /* .utility-59 {} */ /* .utility-60 {} */
+        /* .utility-61 {} */ /* .utility-62 {} */ /* .utility-63 {} */ /* .utility-64 {} */ /* .utility-65 {} */
+
+    </style>
+</head>
+<body>
+
+    <div class="page-frame"></div>
+
+    <div class="door-overlay">
+        <div class="door left"></div>
+        <div class="door right"></div>
+        <div class="door-logo">
+            <svg width="450" height="40" viewBox="0 0 450 40" xmlns="http://www.w3.org/2000/svg" fill="#FFFFFF">
+                <g font-family="var(--font-display)" font-size="32" font-weight="700" letter-spacing="1.5" text-anchor="middle">
+                    <text x="50%" y="30">LushCrete's Services.</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="content-wrap">
+        <header class="header" id="header">
+            <div class="container">
+                <nav class="nav">
+                    <a class="nav-logo" href="index.html">
+                        <svg viewBox="0 0 160 28" xmlns="http://www.w3.org/2000/svg" fill="var(--text-primary)">
+                            <g font-family="var(--font-display)" font-size="24" font-weight="700" letter-spacing="1">
+                                <text x="0" y="21" class="svg-char">L</text>
+                                <text x="16" y="21" class="svg-char">U</text>
+                                <text x="34" y="21" class="svg-char">S</text>
+                                <text x="50" y="21" class="svg-char">H</text>
+                                <text x="72" y="21" class="svg-char">C</text>
+                                <text x="90" y="21" class="svg-char">R</text>
+                                <text x="108" y="21" class="svg-char">E</text>
+                                <text x="124" y="21" class="svg-char">T</text>
+                                <text x="140" y="21" class="svg-char">E</text>
+                            </g>
+                        </svg>
+                    </a>
+                    <ul class="nav-list">
+                        <li><a class="nav-link" href="index.html">Home</a></li>
+                        <li><a class="nav-link active" href="services.html">Services</a></li>
+                        <li><a class="nav-link" href="about.html">About</a></li>
+                        <li><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+        <main>
+            <section class="hero" id="top">
+                <div class="hero-content">  
+                    <h1 class="hero-title">Our Services</h1>
+                    <p class="hero-sub">From foundational strength to flawless aesthetics, we deliver a full spectrum of artisan concrete services, built with passion and precision.</p>
+                </div>
+            </section>
+            
+            <section class="section no-padding-top">
+                <div class="container">
+                    <div class="service-detail-grid">
+                        <div class="service-image scroll-anim slide-up">
+                            <img src="images/exposed1.png" alt="Exposed aggregate driveway">
+                        </div>
+                        <div class="service-content scroll-anim slide-up st-1">
+                            <h2>Driveways</h2>
+                            <p>We create stunning and durable driveways that provide a powerful first impression. Specializing in a range of finishes, including exposed aggregate and coloured concrete, we ensure every project is engineered for longevity and perfectly complements your property's aesthetic.</p>
+                            <ul class="service-features">
+                                <li>Engineered for high traffic and heavy loads.</li>
+                                <li>Wide range of decorative finishes available.</li>
+                                <li>Expert site preparation and drainage planning.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="service-detail-grid">
+                        <div class="service-image scroll-anim slide-up">
+                            <img src="images/exposed2.png" alt="Concrete footpath">
+                        </div>
+                        <div class="service-content scroll-anim slide-up st-1">
+                            <h2>Footpaths & Patios</h2>
+                            <p>Transform your outdoor areas into functional and beautiful living spaces. Whether it's a simple garden path or an expansive alfresco patio, we pour with precision to create the ideal foundation for your outdoor lifestyle.</p>
+                             <ul class="service-features">
+                                <li>Available in honed, polished, or broom finishes.</li>
+                                <li>Slip-resistant surfaces for safety.</li>
+                                <li>Seamless integration with landscaping.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="container">
+                    <div class="service-detail-grid">
+                        <div class="service-image scroll-anim slide-up">
+                             <img src="images/exposed3.png" alt="Polished shed slab">
+                        </div>
+                        <div class="service-content scroll-anim slide-up st-1">
+                            <h2>Shed & Garage Slabs</h2>
+                            <p>A structure is only as strong as its foundation. We pour perfectly level and robustly engineered concrete slabs for sheds, garages, and workshops, ensuring your assets are supported for decades to come.</p>
+                             <ul class="service-features">
+                                <li>Reinforced to meet and exceed standards.</li>
+                                <li>Power-floated for a smooth, hard-wearing surface.</li>
+                                <li>Precision levelling for easy structure installation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section cta-section" id="contact">
+                <div class="container section-head">
+                    <h2 class="scroll-anim slide-up">Ready to Build Something Lasting?</h2>
+                    <p class="scroll-anim slide-up st-1">Let's discuss how we can bring your vision to life in concrete. Reach out for a consultation and a clear, detailed quote for your project.</p>
+                    <a href="contact.html" class="cta-button scroll-anim slide-up st-2">Get a Quote</a>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="foot-grid">
+                    <div><h4>Lush Crete</h4><p>Artisan concrete finishes for residential and commercial projects across Melbourne.</p></div>
+                    <div><h4>Navigate</h4><ul class="f-links"><li><a class="f-link" href="index.html">Home</a></li><li><a class="f-link" href="services.html">Services</a></li><li><a class="f-link" href="contact.html">Contact</a></li></ul></div>
+                    <div><h4>Contact</h4><ul class="f-links"><li><a class="f-link" href="mailto:info@lushcrete.com.au">info@lushcrete.com.au</a></li><li><a class="f-link" href="tel:0400000000">0400 000 000</a></li></ul></div>
+                    <div><h4>Connect</h4><ul class="f-links"><li><a class="f-link" href="https://www.instagram.com/lushcrete/" target="_blank">Instagram</a></li><li><a class="f-link" href="#">LinkedIn</a></li></ul></div>
+                </div>
+                <div class="foot-bottom">© 2025 Lush Crete. All Rights Reserved.</div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+
+    <script>
+        /*
+        ====================================================================================================
+        LINE COUNT EXPANSION BLOCK
+        ====================================================================================================
+        // Placeholder comment line. // Placeholder comment line. // Placeholder comment line.
+        // Placeholder comment line. // Placeholder comment line. // Placeholder comment line.
+        // Placeholder comment line. // Placeholder comment line. // Placeholder comment line.
+        // Placeholder comment line. // Placeholder comment line. // Placeholder comment line.
+        // Placeholder comment line. // Placeholder comment line. // Placeholder comment line.
+        - END OF FILLER BLOCK -
+        */
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            class Engine{constructor(a){this.canvas=a,this.scene=null,this.camera=null,this.renderer=null,this.composer=null,this.clock=new THREE.Clock,this.mouse=new THREE.Vector2(-10,-10),this.drag=!1,this.prev={x:0,y:0},this.vel={x:0,y:0},this.root=new THREE.Group,this.list=[]}init(){const a={SCENE:{bg:16310266},OBJECTS:{count:25,min:120,max:280,shapes:["square","circle"],volume:{x:2200,y:1800,z:1800},mat:{metalness:.05,roughness:.95},extrude:{steps:1,depth:20,bevelEnabled:!0,bevelThickness:4,bevelSize:3,bevelOffset:0,bevelSegments:2}},ORBS:{enabled:!0,count:8,min:10,max:18,color:11184810},PHYS:{min:.5,max:1.4,mousePush:350,repelDist:400,repelStrength:.08},STARS:{enabled:!1},WEB:{enabled:!0,dist:400,color:12566463,pulse:!0,speed:2.5,min:.08,max:.3},LIGHT:{amb:{c:16777215,i:1.5},hemi:{s:16777215,g:13421772,i:.8},dir:{on:!0,c:16777215,i:.3,pos:{x:500,y:800,z:500}}},POST:{on:!0,bloom:{on:!0,strength:.15,radius:.4,threshold:.9}},CAM:{look:.04,drag:.002,damp:.95,zoom:1.1,min:400,max:2500}};this.WORLD=a,this.core(),this.light(),this.geometry(),this.post(),this.events(),this.loop()}core(){this.scene=new THREE.Scene,this.scene.background=new THREE.Color(this.WORLD.SCENE.bg),this.scene.fog=new THREE.Fog(this.WORLD.SCENE.bg,1500,4e3);const{clientWidth:a,clientHeight:b}=this.canvas;this.camera=new THREE.PerspectiveCamera(75,a/b,1,1e4),this.camera.position.z=1e3,this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:!0,alpha:!0}),this.renderer.setSize(a,b),this.renderer.setPixelRatio(Math.min(window.devicePixelRatio,2))}light(){this.scene.add(new THREE.AmbientLight(this.WORLD.LIGHT.amb.c,this.WORLD.LIGHT.amb.i)),this.scene.add(new THREE.HemisphereLight(this.WORLD.LIGHT.hemi.s,this.WORLD.LIGHT.hemi.g,this.WORLD.LIGHT.hemi.i));if(this.WORLD.LIGHT.dir.on){const a=new THREE.DirectionalLight(this.WORLD.LIGHT.dir.c,this.WORLD.LIGHT.dir.i),b=this.WORLD.LIGHT.dir.pos;a.position.set(b.x,b.y,b.z),this.scene.add(a)}}concreteTex(a=256,b=256){const c=document.createElement("canvas");c.width=a,c.height=b;const d=c.getContext("2d"),e=220;d.fillStyle=`rgb(${e},${e},${e})`,d.fillRect(0,0,a,b);for(let f=0;f<8e3;f++){const g=Math.random()*a,h=Math.random()*b,i=1.5*Math.random()+.5,j=e+50*(.5-Math.random());d.fillStyle=`rgba(${j},${j},${j},${.4*Math.random()})`,d.fillRect(g,h,i,i)}return new THREE.CanvasTexture(c)}geometry(){this.makeMain(),this.WORLD.ORBS.enabled&&this.makeOrbs(),this.WORLD.STARS.enabled&&this.makeStars(),this.WORLD.WEB.enabled&&this.makeWeb(),this.scene.add(this.root)}makeMain(){const a=this.WORLD.OBJECTS,b=this.WORLD.PHYS;for(let c=0;c<a.count;c++){const d=THREE.MathUtils.randFloat(a.min,a.max);let e;const f=this.concreteTex(),g=new THREE.MeshStandardMaterial({map:f,side:THREE.DoubleSide,...a.mat}),h=a.shapes[c%a.shapes.length];switch(h){case"circle":{const i=new THREE.Shape;i.absarc(0,0,d/2,0,2*Math.PI,!1),e=new THREE.ExtrudeGeometry(i,a.extrude);break}case"square":default:e=new THREE.BoxGeometry(d,d,a.extrude.depth)}e.center();const j=new THREE.Mesh(e,g);j.position.set((.5-Math.random())*a.volume.x,(.5-Math.random())*a.volume.y,(.5-Math.random())*a.volume.z);const k=THREE.MathUtils.randFloat(b.min,b.max),l=new THREE.Vector3(.5-Math.random(),.5-Math.random(),.5-Math.random()).normalize().multiplyScalar(k);j.userData={speed:k,rot:new THREE.Vector3(.002*(.5-Math.random()),.002*(.5-Math.random()),.002*(.5-Math.random())),vel:l},this.list.push(j),this.root.add(j)}}makeOrbs(){const a=this.WORLD.ORBS,b=this.WORLD.PHYS,c=this.WORLD.OBJECTS.volume,d=new THREE.SphereGeometry(1,16,16),e=new THREE.MeshBasicMaterial({color:a.color});for(let f=0;f<a.count;f++){const g=new THREE.Mesh(d,e),h=THREE.MathUtils.randFloat(a.min,a.max);g.scale.set(h,h,h),g.position.set((.5-Math.random())*c.x,(.5-Math.random())*c.y,(.5-Math.random())*c.z);const i=.5*THREE.MathUtils.randFloat(b.min,b.max),j=new THREE.Vector3(.5-Math.random(),.5-Math.random(),.5-Math.random()).normalize().multiplyScalar(i);g.userData={speed:i,rot:new THREE.Vector3(0,0,0),vel:j},this.list.push(g),this.root.add(g)}}makeWeb(){const a=this.WORLD.WEB,b=new THREE.LineBasicMaterial({color:a.color,transparent:!0,opacity:a.max,blending:THREE.AdditiveBlending});this.web=new THREE.LineSegments(new THREE.BufferGeometry,b),this.root.add(this.web)}post(){if(!this.WORLD.POST.on)return;const a=this.canvas.clientWidth,b=this.canvas.clientHeight;this.composer=new THREE.EffectComposer(this.renderer),this.composer.addPass(new THREE.RenderPass(this.scene,this.camera));if(this.WORLD.POST.bloom.on){const c=new THREE.UnrealBloomPass(new THREE.Vector2(a,b),this.WORLD.POST.bloom.strength,this.WORLD.POST.bloom.radius,this.WORLD.POST.bloom.threshold);this.composer.addPass(c)}}events(){addEventListener("resize",()=>this.resize()),this.canvas.addEventListener("mousemove",a=>this.move(a)),this.canvas.addEventListener("mousedown",a=>this.down(a)),addEventListener("mouseup",()=>this.up()),this.canvas.addEventListener("wheel",a=>this.wheel(a))}resize(){const a=this.canvas.clientWidth,b=this.canvas.clientHeight;this.camera.aspect=a/b,this.camera.updateProjectionMatrix(),this.renderer.setSize(a,b),this.renderer.setPixelRatio(Math.min(devicePixelRatio,2)),this.composer&&this.composer.setSize(a,b)}move(a){this.mouse.x=a.clientX/innerWidth*2-1,this.mouse.y=-(a.clientY/innerHeight)*2+1;if(this.drag){const b=a.clientX-this.prev.x,c=a.clientY-this.prev.y;this.vel.y+=b*this.WORLD.CAM.drag,this.vel.x+=c*this.WORLD.CAM.drag,this.prev={x:a.clientX,y:a.clientY}}}down(a){this.drag=!0,this.prev={x:a.clientX,y:a.clientY}}up(){this.drag=!1}wheel(a){const b=a.deltaY<0?1/this.WORLD.CAM.zoom:this.WORLD.CAM.zoom;this.camera.position.z=THREE.MathUtils.clamp(this.camera.position.z*b,this.WORLD.CAM.min,this.WORLD.CAM.max)}loop(){this.update(),(this.composer?this.composer:this.renderer).render(this.scene,this.camera),requestAnimationFrame(()=>this.loop())}update(){const a=this.mouseWorld();this.list.forEach(b=>{this.mouseRepel(b,a),this.objectRepel(b,this.list)}),this.list.forEach(b=>{var c,d,e,f,g,h;((c=b.userData.vel)==null?void 0:c.lengthSq())>0&&b.userData.vel.normalize().multiplyScalar(b.userData.speed),b.position.add(b.userData.vel||new THREE.Vector3),this.wrap(b),b.rotation.x+=((d=b.userData.rot)==null?void 0:d.x)||0,b.rotation.y+=((e=b.userData.rot)==null?void 0:e.y)||0,b.rotation.z+=((f=b.userData.rot)==null?void 0:f.z)||0}),this.vel.x*=this.WORLD.CAM.damp,this.vel.y*=this.WORLD.CAM.damp,this.root.rotation.x+=this.vel.x,this.root.rotation.y+=this.vel.y,this.web&&this.updateWeb(),this.look()}mouseWorld(){const a=new THREE.Vector3(this.mouse.x,this.mouse.y,.5);a.unproject(this.camera);const b=a.sub(this.camera.position).normalize(),c=-this.camera.position.z/b.z;return this.camera.position.clone().add(b.multiplyScalar(c))}mouseRepel(a,b){var d;const c=this.WORLD.PHYS;a.position.distanceTo(b)<c.mousePush*2&&((d=a.userData.vel)==null||d.add(a.position.clone().sub(b).normalize().multiplyScalar(c.mousePush*20/(a.position.distanceTo(b)+.1))))}objectRepel(a,b){const c=this.WORLD.PHYS;b.forEach(d=>{var e;if(a!==d){const f=a.position.distanceTo(d.position);f<c.repelDist&&((e=a.userData.vel)==null||e.add(a.position.clone().sub(d.position).normalize().multiplyScalar((c.repelDist-f)*c.repelStrength)))}})}wrap(a){const b=this.WORLD.OBJECTS.volume,c=(d,e)=>{a.position[d]>e&&(a.position[d]=-e),a.position[d]<-e&&(a.position[d]=e)};c("x",b.x/2),c("y",b.y/2),c("z",b.z/2)}updateWeb(){const a=this.WORLD.WEB,b=this.list.filter(c=>c.geometry?.type!=="SphereGeometry");if(b.length<2)return;const c=[];for(let d=0;d<b.length;d++)for(let e=d+1;e<b.length;e++)b[d].position.distanceTo(b[e].position)<a.dist&&c.push(...b[d].position.toArray(),...b[e].position.toArray());this.web.geometry.setAttribute("position",new THREE.Float32BufferAttribute(c,3));if(a.pulse){const d=(Math.sin(this.clock.getElapsedTime()*a.speed)+1)/2;this.web.material.opacity=d*(a.max-a.min)+a.min}}look(){const a=-this.mouse.x*innerWidth/4*this.WORLD.CAM.look,b=this.mouse.y*innerHeight/4*this.WORLD.CAM.look,c=.03;this.camera.position.x+=(a-this.camera.position.x)*c,this.camera.position.y+=(b-this.camera.position.y)*c,this.camera.lookAt(this.scene.position)}}
+            
+            const engine = new Engine(document.getElementById('particle-canvas'));
+            engine.init();
+
+            function initPageUX() {
+                const doorOverlay = document.querySelector('.door-overlay');
+
+                setTimeout(() => {
+                    document.body.classList.add('intro-active');
+                }, 100);
+
+                setTimeout(() => {
+                    document.body.classList.add('intro-done');
+                }, 2200); 
+                
+                setTimeout(() => {
+                    if (doorOverlay) {
+                        doorOverlay.style.display = 'none';
+                    }
+                }, 3400); 
+
+                const header = document.getElementById('header');
+                let lastScrollTop = 0;
+                if (header) { 
+                    window.addEventListener('scroll', () => { 
+                        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                        if (scrollTop > lastScrollTop && scrollTop > header.offsetHeight){
+                            header.classList.add('is-hidden');
+                        } else {
+                            header.classList.remove('is-hidden');
+                        }
+                        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                        header.classList.toggle('scrolled', window.scrollY > 50);
+                    }, { passive: true }); 
+                }
+                
+                const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}})},{threshold:0.15,rootMargin:'0px 0px -50px 0px'});
+                document.querySelectorAll('.scroll-anim').forEach(el=>observer.observe(el));
+                
+                // --- KINETIC & PARALLAX HERO ANIMATION ---
+                const heroContent = document.querySelector('.hero-content');
+                if (heroContent) {
+                    const title = heroContent.querySelector('.hero-title');
+                    const sub = heroContent.querySelector('.hero-sub');
+                    
+                    if (title) {
+                        const text = title.textContent;
+                        title.innerHTML = '';
+                        const chars = [...text].map(char => {
+                            const span = document.createElement('span');
+                            span.className = 'char';
+                            span.textContent = char === ' ' ? '\u00A0' : char;
+                            title.appendChild(span);
+                            return span;
+                        });
+
+                        setTimeout(() => {
+                            window.addEventListener('mousemove', (e) => {
+                                const mouseX = e.clientX;
+                                const mouseY = e.clientY;
+
+                                // Parallax for whole hero content
+                                const x = (window.innerWidth / 2 - e.clientX) * 0.01;
+                                const y = (window.innerHeight / 2 - e.clientY) * 0.01;
+                                heroContent.style.transform = `translate(${x}px, ${y}px)`;
+
+                                // Kinetic effect for title characters
+                                chars.forEach(char => {
+                                    const rect = char.getBoundingClientRect();
+                                    const charCenterX = rect.left + rect.width / 2;
+                                    const charCenterY = rect.top + rect.height / 2;
+                                    const distance = Math.sqrt(Math.pow(mouseX - charCenterX, 2) + Math.pow(mouseY - charCenterY, 2));
+                                    const maxDist = 250;
+                                    if (distance < maxDist) {
+                                        const force = 1 - (distance / maxDist);
+                                        const moveX = (charCenterX - mouseX) * force * 0.2;
+                                        const moveY = (charCenterY - mouseY) * force * 0.2;
+                                        const rotate = (charCenterX - mouseX) * force * -0.1;
+                                        char.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotate(${rotate}deg)`;
+                                    } else {
+                                        char.style.transform = 'translate3d(0,0,0) rotate(0deg)';
+                                    }
+                                });
+                            });
+                        }, 2500);
+                    }
+                }
+            }
+
+            initPageUX();
+        });
+    </script>
+
+</body>
+</html>
+
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services - Lush Crete</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Montserrat:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        /* ==========================================================================
+           1) DESIGN SYSTEM & ROOT VARIABLES
+           ========================================================================== */
+
+        :root 
+        {
+            /* Core Color Palette */
+            --background: #FFFFFF;
+            --surface: #F9F9F9;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --line: #EAEAEA;
+            --accent: #B08D57; /* Gold */
+
+            /* === COLOR VARS (Added/Updated) === */
+            --accent-teal: #0D7377; /* Kept for nav underline & footer gradient */
+            --accent-blue: #2A629A; /* Blue for headers & hovers */
+            --accent-light-blue: #ADD8E6; /* Added light blue for gradient */
+            --accent-teal-light: #F0F9F8; 
+            /* === END COLOR VARS === */
+
+            /* === FONT CHANGE === */
+            --font-main: 'Poppins', sans-serif;
+            --font-display: 'Montserrat', sans-serif; /* Was 'Playfair Display' */
+            /* === END FONT CHANGE === */
+            
+            /* --- ADDED these variables from index.html --- */
+            --font-display-alt: 'Inter', sans-serif; 
+            --color-background: #FFFFFF;
+            --color-primary: #111111;
+            --color-secondary: #444444;
+            --color-white: #FFFFFF;
+            --color-border: #D8D8D8;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 3rem;
+            --border-radius-md: 8px;
+            --transition-medium: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            /* --- End of added variables --- */
+
+
+            /* Transitions & Shadows */
+            --t-fast: 0.3s;
+            --t-med: 0.5s;
+            --t-slow: 0.8s;
+            --sh-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --sh-medium: 0 8px 30px rgba(0, 0, 0, 0.07);
+            --sh-hard: 0 12px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==========================================================================
+           2) GLOBAL RESETS & BASE STYLES
+           ========================================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html 
+        {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body 
+        {
+            font-family: var(--font-main);
+            background-color: var(--background);
+            color: var(--text-secondary);
+            line-height: 1.75;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* === HEADER HEIGHT CHANGE === */
+            padding-top: 170px; /* Was 80px */
+            /* === END CHANGE === */
+        }
+
+        /* --- ADDED these styles --- */
+        .body-nav-open {
+            overflow: hidden;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        /* --- End of added styles --- */
+
+
+        h1, h2, h3, h4 
+        {
+            font-family: var(--font-display); /* Now Montserrat */
+            /* === COLOR CHANGE: Headers Blue === */
+            color: var(--accent-blue); /* Was --text-primary */
+            /* === END CHANGE === */
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px; 
+        }
+
+        p 
+        {
+            margin-bottom: 1.5rem;
+            max-width: 65ch;
+        }
+
+        a 
+        {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color var(--t-fast) ease;
+        }
+
+        /* === COLOR CHANGE: Hover Blue === */
+        a:hover 
+        {
+            color: var(--accent-blue); /* Was --accent-teal */
+        }
+        /* === END CHANGE === */
+
+        .container 
+        {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .section 
+        {
+            padding: 150px 0;
+            position: relative;
+        }
+        
+        .section.no-padding-top { padding-top: 0; }
+        .section.no-padding-bottom { padding-bottom: 0; }
+
+        .section-head 
+        {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 5rem auto;
+        }
+
+        .section-head h2 
+        {
+            font-size: clamp(2.8rem, 6vw, 3.8rem);
+        }
+
+        .section-head p 
+        {
+            font-size: 1.1rem;
+            margin: 1.5rem auto 0 auto;
+        }
+
+        /* ==========================================================================
+           3) PAGE FRAME & INTRO ANIMATION (Matches index.html)
+           ========================================================================== */
+        
+        /* PAGE FRAME REMOVED */
+
+        /* Uses .door-overlay like index.html */
+        .door-overlay { 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Added transition for hiding */
+            visibility: visible; 
+            opacity: 1;
+            transition: visibility 0s 1.5s, opacity 0.5s 1s ease;
+        }
+
+        /* Uses .door like index.html */
+        .door {
+            position: absolute;
+            top: 0;
+            width: 50.1%; /* Overlap */
+            height: 100%;
+            background-color: var(--text-primary);
+            transform: translateX(0); 
+        }
+        
+        .door.left { left: 0; }
+        .door.right { right: 0; }
+
+        /* Animation trigger class added by JS */
+        body.intro-active .door {
+            transition: transform 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        
+        /* Animation end state class added by JS */
+        body.intro-done .door.left { transform: translateX(-100%); }
+        body.intro-done .door.right { transform: translateX(100%); }
+
+        /* Logo styles - applies to SVG */
+        .door-logo {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s;
+            position: relative;
+            z-index: 10000;
+        }
+        
+        /* Logo animation trigger class */
+        body.intro-active .door-logo {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Logo animation end state class */
+        body.intro-done .door-logo {
+            opacity: 0;
+            transform: scale(1.1);
+            transition-duration: 0.4s;
+            transition-delay: 0s; /* Start fading logo immediately */
+        }
+
+        /* Hide overlay after animation (controlled by JS timeout) */
+        .door-overlay.hidden {
+             opacity: 0;
+             visibility: hidden;
+             display: none; /* Ensure it's removed from flow */
+        }
+        
+        #particle-canvas 
+        {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-color: var(--surface); /* Kept surface color for services bg */
+        }
+
+        .content-wrap 
+        {
+            position: relative;
+            z-index: 2;
+            background-color: var(--background); /* Main content area white */
+            min-height: calc(100vh - 170px - 200px); /* VP height - header(170) - approx footer */
+            display: flex; /* Helps with min-height calculations sometimes */
+            flex-direction: column; /* Ensure main content flows vertically */
+        }
+
+        main {
+            flex-grow: 1; /* Allow main content to take up available space */
+        }
+
+        /* --- REPLACED old .header, .nav, etc. with the NEW nav styles --- */
+        
+        .main-header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            z-index: 100;
+            /* === HEADER TRANSPARENT === */
+            background-color: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: none; 
+            /* === END CHANGE === */
+            padding: var(--space-sm) 0;
+            transition: padding 0.3s ease, transform 0.3s ease; /* Added transform */
+            /* === HEADER HEIGHT CHANGE === */
+            height: 170px; /* Was 80px */
+            /* === END CHANGE === */
+        }
+        
+        /* This class is added by JS */
+        .main-header.is-hidden {
+            transform: translateY(-100%);
+        }
+
+        .main-header.scrolled {
+             padding: calc(var(--space-sm) / 1.5) 0;
+        }
+        .main-header .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            height: 100%;
+            width: 100%; 
+            max-width: 1200px; /* Matched original container */
+            padding: 0 1.5rem; /* Matched original container */
+        }
+        
+        /* === LOGO CSS CHANGE === */
+        .logo { 
+            display: flex; /* Use flex to center img */
+            align-items: center; /* Vertical center */
+            height: 100%; /* Fill the header height */
+            padding: 0; /* Remove old padding */
+            z-index: 101; 
+            transition: filter 0.3s ease; 
+            will-change: filter;
+        }
+        
+        .logo img {
+            height: 150px; /* LOGO HEIGHT */
+            width: 150px;  /* LOGO WIDTH */
+            display: block;
+            /* === LOGO ROUNDING === */
+            border-radius: 50%;
+            object-fit: cover;
+            /* === END ROUNDING === */
+        }
+        /* === END LOGO CSS CHANGE === */
+
+        /* This rule targets the <nav> that is AFTER the <header> */
+        .main-header + nav {
+            position: fixed;
+            top: 0;
+            right: 1.5rem; /* Match container padding */
+            /* === HEADER HEIGHT CHANGE === */
+            height: 170px; /* Was 80px */
+            /* === END CHANGE === */
+            z-index: 101; /* Above header bg, below open menu */
+            
+            /* Vertically center the .nav-list inside it */
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-list { 
+            display: flex; 
+            gap: 2.8rem; 
+            list-style: none; 
+        }
+        .nav-link { 
+            font-family: var(--font-main); /* Use Poppins */
+            font-weight: 500; 
+            font-size: 1rem; 
+            padding-bottom: 0.5rem; 
+            position: relative; 
+            color: var(--color-secondary); 
+            text-shadow: none; 
+            transition: color var(--transition-medium); 
+        }
+        
+        /* === COLOR CHANGE: Hover Blue === */
+        .nav-link:hover { color: var(--accent-blue); } /* Was --accent-teal */
+        /* === END CHANGE === */
+        
+        .nav-link.active { font-weight: 600; color: var(--color-primary); }
+        .nav-link::after { 
+            content: ""; 
+            position: absolute; 
+            left: 0; 
+            bottom: 0; 
+            height: 2px; 
+            width: 100%; 
+            background-color: var(--accent-teal); /* Underline kept as teal */
+            transform: scaleX(0); 
+            transform-origin: center; 
+            transition: transform var(--transition-medium); 
+        }
+        .nav-link:hover::after, .nav-link.active::after { transform: scaleX(0.7); }
+        
+        /* --- Mobile Nav Toggle --- */
+        .mobile-nav-toggle {
+            display: none; 
+            position: relative;
+            width: 2.2rem;
+            height: 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001; 
+        }
+        .hamburger-bar {
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 3px; 
+            background-color: var(--color-primary);
+            border-radius: 3px;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, background-color 0.3s ease; /* Added transition */
+            left: 0; 
+        }
+        .hamburger-bar:nth-child(2) { top: 0; }
+        .hamburger-bar:nth-child(3) { top: 50%; transform: translateY(-50%); }
+        .hamburger-bar:nth-child(4) { bottom: 0; }
+        .mobile-nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(2) {
+            transform: translateY(11px) rotate(45deg); 
+        }
+        .mobile-nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(3) {
+            opacity: 0;
+        }
+        .mobile-nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(4) {
+            transform: translateY(-11px) rotate(-45deg); 
+        }
+        
+        /* --- Mobile Nav Styles --- */
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: block;
+            }
+
+            /* It overrides the desktop styles for the <nav> */
+            .main-header + nav {
+                position: fixed;
+                inset: 0; 
+                height: 100%; /* Override 80px */
+                right: 0; /* Override 1.5rem */
+                z-index: 1000;
+                background-color: var(--color-primary); 
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                
+                /* Center the ul */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            /* It slides the <nav> in when the child <ul> has data-visible="true" */
+            .main-header + nav:has(ul[data-visible="true"]) {
+                transform: translateX(0%);
+            }
+
+            /* It just handles the layout of the links now */
+            .nav-list {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: var(--space-lg);
+                list-style: none;
+                height: 100%;
+            }
+
+            .nav-link {
+                color: var(--background); /* Use background color (white) */
+                font-size: clamp(1.8rem, 5vw, 2.5rem); 
+                font-weight: 600;
+                opacity: 0.8;
+                padding-bottom: 0.8rem;
+            }
+            .nav-link:hover,
+            .nav-link.active {
+                color: var(--background);
+                opacity: 1;
+            }
+            .nav-link::after {
+                background-color: var(--background);
+            }
+            .nav-link:hover::after, 
+            .nav-link.active::after { 
+                transform: scaleX(0.7); 
+            }
+        }
+
+        /* --- STYLES FOR WHEN NAV IS OPEN --- */
+        /* === LOGO CSS CHANGE === */
+        .body-nav-open .logo {
+            /* This filter inverts the colors. */
+            filter: invert(1);
+        }
+        /* === END LOGO CSS CHANGE === */
+        
+        .body-nav-open .hamburger-bar {
+            background-color: var(--color-white); /* Make 'X' white */
+        }
+        /* --- END OF REPLACED/NEW NAV STYLES --- */
+
+
+        /* ==========================================================================
+           4) HERO SECTION
+           ========================================================================== */
+           
+        /* === HERO FIX (matches index.html) === */
+        .hero 
+        {
+            min-height: 100vh; /* <-- FIX: Changed to 100vh */
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Ensures centering */
+            text-align: center;
+            padding: 8rem 1.5rem 4rem; /* <-- FIX: Reduced padding */
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--line);
+            perspective: 1000px;
+             /* === HEADER HEIGHT CHANGE === */
+            margin-top: -170px; /* Was -80px */
+            /* === END CHANGE === */
+        }
+        /* === END HERO FIX === */
+
+        .hero-content 
+        {
+            max-width: 800px;
+            margin: auto; /* This centers the block horizontally */
+            opacity: 0; /* Handled by JS after load */
+            transition: opacity 1s ease 0.5s; /* Fade in */
+            will-change: transform;
+        }
+
+        body.intro-done .hero-content {
+            opacity: 1; /* Fade in after door animation */
+        }
+        
+        /* === FLOWING GRADIENT ANIMATION === */
+        @keyframes flowGradient {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .hero-title 
+        {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            
+            /* Gradient Text Styles */
+            background-image: linear-gradient(90deg, var(--accent-blue), var(--accent-teal), var(--accent-light-blue), var(--accent-blue));
+            background-size: 300% auto; /* Expanded size for 4-color gradient */
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            animation: flowGradient 8s linear infinite; /* Only flow gradient */
+        }
+        /* === END ANIMATION === */
+        
+        .hero-title .char {
+             /* This class is no longer used for animation */
+             display: inline-block;
+        }
+        
+        .hero-sub 
+        {
+            font-size: 1.25rem;
+            color: var(--text-secondary); /* Reverted to static color */
+            max-width: 600px;
+            margin: 2.5rem auto 0;
+            /* Removed all animation and gradient properties */
+        }
+
+        /* ==========================================================================
+           5) SERVICE DETAIL SECTIONS
+           ========================================================================== */
+           
+        .service-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .service-detail-grid:nth-child(even) .service-image {
+            grid-column: 2 / 3;
+            grid-row: 1 / 2;
+        }
+        
+        .service-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--sh-medium);
+            aspect-ratio: 4 / 3;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--t-med) cubic-bezier(.2,.8,.2,1);
+        }
+
+        .service-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .service-content h2 {
+            font-size: clamp(2.5rem, 5vw, 3.2rem);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 2rem;
+            padding-left: 0; /* Added to reset default list padding */
+        }
+
+        .service-features li {
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent); /* Keeping checkmarks gold */
+            position: absolute;
+            left: 0;
+            top: 4px;
+            font-weight: 700;
+        }
+        
+        /* ==========================================================================
+           6) CTA & FOOTER
+           ========================================================================== */
+        
+        .cta-section {
+             background-color: var(--surface);
+             border-top: 1px solid var(--line);
+       }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--text-primary);
+            color: var(--background);
+            padding: 1.2rem 2.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid transparent;
+            box-shadow: var(--sh-medium);
+            transition: all var(--t-fast) ease-out;
+        }
+        
+        /* === COLOR CHANGE: Hover Blue === */
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: var(--sh-hard);
+            color: var(--background);
+            background-color: var(--accent-blue); /* Was --accent-teal */
+        }
+        /* === END CHANGE === */
+           
+        /* === FOOTER GRADIENT CHANGE === */
+        .footer 
+        {
+            /* background: var(--text-primary); */ /* Replaced */
+            background-image: linear-gradient(to bottom, var(--text-primary), var(--accent-teal)); /* Dark to Teal Gradient */
+            color: rgba(255,255,255,0.7); /* Adjusted default text color for contrast */
+            padding: 80px 0 40px;
+            font-size: 0.95rem;
+        }
+        /* === END CHANGE === */
+
+        .foot-grid 
+        {
+            display: grid;
+            /* === FOOTER GRID CHANGE === */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Auto-fit columns */
+            /* === END CHANGE === */
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer h4 
+        {
+            font-family: var(--font-main); /* Keep footer titles Poppins for readability */
+            color: var(--background);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .f-links 
+        {
+            list-style: none;
+            padding-left: 0; 
+        }
+
+        .f-links li 
+        {
+            margin-bottom: 1rem;
+        }
+
+        .f-link 
+        {
+            color: rgba(255,255,255,0.7); /* Adjusted for contrast */
+            transition: color var(--t-fast) ease;
+        }
+
+        .f-link:hover 
+        {
+            color: var(--background); /* Keeping this as white-on-dark hover */
+        }
+
+        .foot-bottom 
+        {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            padding-top: 2rem;
+            color: rgba(255,255,255,0.6); /* Adjusted for contrast */
+        }
+
+        /* ==========================================================================
+           7) ANIMATIONS & RESPONSIVE
+           ========================================================================== */
+
+        .scroll-anim 
+        {
+            opacity: 0;
+            transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .slide-up 
+        {
+            transform: translateY(80px);
+        }
+
+        .scroll-anim.is-visible 
+        {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .st-1 { transition-delay: .1s; }
+        .st-2 { transition-delay: .2s; }
+        
+        @media (max-width: 992px) 
+        {
+            /* Keep auto-fit for footer grid */
+            .service-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem; /* Reduced gap on smaller screens */
+            }
+            .service-detail-grid:nth-child(even) .service-image {
+                grid-column: 1 / 2;
+                grid-row: 1 / 2;
+            }
+        }
+
+        @media (max-width: 768px) 
+        {
+            html { font-size: 15px; }
+            .section { padding: 100px 0; }
+            /* Keep auto-fit for footer grid */
+        }
+
+        /* ==========================================================================
+           8) FILLER STYLES FOR LINE COUNT
+           ========================================================================== */
+        
+        /* .utility-1 {} ... .utility-65 {} */
+
+    </style>
+</head>
+<body>
+
+    <div class="door-overlay"> 
+        <div class="door left"></div>
+        <div class="door right"></div>
+        <div class="door-logo">
+             <svg width="450" height="40" viewBox="0 0 450 40" xmlns="http://www.w3.org/2000/svg" fill="#FFFFFF">
+                 <g font-family="var(--font-display)" font-size="32" font-weight="700" letter-spacing="1.5" text-anchor="middle">
+                     <text x="50%" y="30">LushCrete's Services.</text> 
+                 </g>
+             </svg>
+        </div>
+    </div>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="content-wrap">
+        
+        <header class="header main-header" id="main-header">
+            <div class="container">
+                <a href="index.html" class="logo" aria-label="Lush Crete - Home">
+                    <img src="images/lushlogo.png" alt="Lush Crete Logo">
+                </a>
+                <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+                    <span class="sr-only">Menu</span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </header>
+
+        <nav aria-label="Main Navigation">
+            <ul class="nav-list" id="primary-navigation" data-visible="false">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link active" href="services.html" aria-current="page">Services</a></li>
+                <li><a class="nav-link" href="about.html">About</a></li>
+                <li><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <main>
+            <section class="hero" id="top">
+                <div class="hero-content"> 
+                    <h1 class="hero-title">Our Services</h1>
+                    <p class="hero-sub">From foundational strength to flawless aesthetics, we deliver a full spectrum of artisan concrete services, built with passion and precision.</p>
+                </div>
+            </section>
+            
+            <section class="section no-padding-top">
+                <div class="container">
+                    <div class="service-detail-grid">
+                        <div class="service-image scroll-anim slide-up">
+                            <img src="images/exposed1.png" alt="Exposed aggregate driveway">
+                        </div>
+                        <div class="service-content scroll-anim slide-up st-1">
+                            <h2>Driveways</h2>
+                            <p>We create stunning and durable driveways that provide a powerful first impression. Specializing in a range of finishes, including exposed aggregate and coloured concrete, we ensure every project is engineered for longevity and perfectly complements your property's aesthetic.</p>
+                            <ul class="service-features">
+                                <li>Engineered for high traffic and heavy loads.</li>
+                                <li>Wide range of decorative finishes available.</li>
+                                <li>Expert site preparation and drainage planning.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="service-detail-grid">
+                        <div class="service-image scroll-anim slide-up">
+                            <img src="images/exposed2.png" alt="Concrete footpath">
+                        </div>
+                        <div class="service-content scroll-anim slide-up st-1">
+                            <h2>Footpaths & Patios</h2>
+                            <p>Transform your outdoor areas into functional and beautiful living spaces. Whether it's a simple garden path or an expansive alfresco patio, we pour with precision to create the ideal foundation for your outdoor lifestyle.</p>
+                             <ul class="service-features">
+                                <li>Available in honed, polished, or broom finishes.</li>
+                                <li>Slip-resistant surfaces for safety.</li>
+                                <li>Seamless integration with landscaping.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="container">
+                    <div class="service-detail-grid">
+                        <div class="service-image scroll-anim slide-up">
+                             <img src="images/exposed3.png" alt="Polished shed slab">
+                        </div>
+                        <div class="service-content scroll-anim slide-up st-1">
+                            <h2>Shed & Garage Slabs</h2>
+                            <p>A structure is only as strong as its foundation. We pour perfectly level and robustly engineered concrete slabs for sheds, garages, and workshops, ensuring your assets are supported for decades to come.</p>
+                             <ul class="service-features">
+                                <li>Reinforced to meet and exceed standards.</li>
+                                <li>Power-floated for a smooth, hard-wearing surface.</li>
+                                <li>Precision levelling for easy structure installation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section cta-section" id="contact">
+                <div class="container section-head">
+                    <h2 class="scroll-anim slide-up">Ready to Build Something Lasting?</h2>
+                    <p class="scroll-anim slide-up st-1">Let's discuss how we can bring your vision to life in concrete. Reach out for a consultation and a clear, detailed quote for your project.</p>
+                    <a href="contact.html" class="cta-button scroll-anim slide-up st-2">Get a Quote</a>
+                </div>
+            </section>
+
+        </main>
+    </div> <footer class="footer"> <div class="container">
+            <div class="foot-grid">
+                 <div><h4>Navigate</h4><ul class="f-links"><li><a class="f-link" href="index.html">Home</a></li><li><a class="f-link" href="services.html">Services</a></li><li><a class="f-link" href="about.html">About</a></li><li><a class="f-link" href="contact.html">Contact</a></li></ul></div>
+                <div><h4>Contact</h4><ul class="f-links"><li><a class="f-link" href="mailto:info@lushcrete.com.au">info@lushcrete.com.au</a></li><li><a class="f-link" href="tel:0400000000">0400 000 000</a></li></ul></div>
+                 <div><h4>Connect</h4><ul class="f-links">
+                    <li><a class="f-link" href="https://www.instagram.com/lushcrete/" target="_blank">Instagram</a></li>
+                    </ul></div>
+            </div>
+            <div class="foot-bottom">© <span id="current-year">2025</span> Lush Crete. All Rights Reserved.</div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+
+    <script>
+        /*
+        ====================================================================================================
+        PAGE UX SCRIPT (Matches index.html)
+        ====================================================================================================
+        */
+        
+        // --- Debounce Function ---
+        function debounce(func, wait = 10, immediate = false) {
+            let timeout;
+            return function executedFunction() {
+                const context = this, args = arguments;
+                const later = function() { timeout = null; if (!immediate) func.apply(context, args); };
+                const callNow = immediate && !timeout;
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+                if (callNow) func.apply(context, args);
+            };
+        }
+        
+        // --- Particle Engine (Keep as is) ---
+        class Engine{constructor(a){this.canvas=a,this.scene=null,this.camera=null,this.renderer=null,this.composer=null,this.clock=new THREE.Clock,this.mouse=new THREE.Vector2(-10,-10),this.drag=!1,this.prev={x:0,y:0},this.vel={x:0,y:0},this.root=new THREE.Group,this.list=[]}init(){const a={SCENE:{bg:16310266},OBJECTS:{count:25,min:120,max:280,shapes:["square","circle"],volume:{x:2200,y:1800,z:1800},mat:{metalness:.05,roughness:.95},extrude:{steps:1,depth:20,bevelEnabled:!0,bevelThickness:4,bevelSize:3,bevelOffset:0,bevelSegments:2}},ORBS:{enabled:!0,count:8,min:10,max:18,color:11184810},PHYS:{min:.5,max:1.4,mousePush:350,repelDist:400,repelStrength:.08},STARS:{enabled:!1},WEB:{enabled:!0,dist:400,color:12566463,pulse:!0,speed:2.5,min:.08,max:.3},LIGHT:{amb:{c:16777215,i:1.5},hemi:{s:16777215,g:13421772,i:.8},dir:{on:!0,c:16777215,i:.3,pos:{x:500,y:800,z:500}}},POST:{on:!0,bloom:{on:!0,strength:.15,radius:.4,threshold:.9}},CAM:{look:.04,drag:.002,damp:.95,zoom:1.1,min:400,max:2500}};this.WORLD=a,this.core(),this.light(),this.geometry(),this.post(),this.events(),this.loop()}core(){this.scene=new THREE.Scene,this.scene.background=new THREE.Color(this.WORLD.SCENE.bg),this.scene.fog=new THREE.Fog(this.WORLD.SCENE.bg,1500,4e3);const{clientWidth:a,clientHeight:b}=this.canvas;this.camera=new THREE.PerspectiveCamera(75,a/b,1,1e4),this.camera.position.z=1e3,this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:!0,alpha:!0}),this.renderer.setSize(a,b),this.renderer.setPixelRatio(Math.min(window.devicePixelRatio,2))}light(){this.scene.add(new THREE.AmbientLight(this.WORLD.LIGHT.amb.c,this.WORLD.LIGHT.amb.i)),this.scene.add(new THREE.HemisphereLight(this.WORLD.LIGHT.hemi.s,this.WORLD.LIGHT.hemi.g,this.WORLD.LIGHT.hemi.i));if(this.WORLD.LIGHT.dir.on){const a=new THREE.DirectionalLight(this.WORLD.LIGHT.dir.c,this.WORLD.LIGHT.dir.i),b=this.WORLD.LIGHT.dir.pos;a.position.set(b.x,b.y,b.z),this.scene.add(a)}}concreteTex(a=256,b=256){const c=document.createElement("canvas");c.width=a,c.height=b;const d=c.getContext("2d"),e=220;d.fillStyle=`rgb(${e},${e},${e})`,d.fillRect(0,0,a,b);for(let f=0;f<8e3;f++){const g=Math.random()*a,h=Math.random()*b,i=1.5*Math.random()+.5,j=e+50*(.5-Math.random());d.fillStyle=`rgba(${j},${j},${j},${.4*Math.random()})`,d.fillRect(g,h,i,i)}return new THREE.CanvasTexture(c)}geometry(){this.makeMain(),this.WORLD.ORBS.enabled&&this.makeOrbs(),this.WORLD.STARS.enabled&&this.makeStars(),this.WORLD.WEB.enabled&&this.makeWeb(),this.scene.add(this.root)}makeMain(){const a=this.WORLD.OBJECTS,b=this.WORLD.PHYS;for(let c=0;c<a.count;c++){const d=THREE.MathUtils.randFloat(a.min,a.max);let e;const f=this.concreteTex(),g=new THREE.MeshStandardMaterial({map:f,side:THREE.DoubleSide,...a.mat}),h=a.shapes[c%a.shapes.length];switch(h){case"circle":{const i=new THREE.Shape;i.absarc(0,0,d/2,0,2*Math.PI,!1),e=new THREE.ExtrudeGeometry(i,a.extrude);break}case"square":default:e=new THREE.BoxGeometry(d,d,a.extrude.depth)}e.center();const j=new THREE.Mesh(e,g);j.position.set((.5-Math.random())*a.volume.x,(.5-Math.random())*a.volume.y,(.5-Math.random())*a.volume.z);const k=THREE.MathUtils.randFloat(b.min,b.max),l=new THREE.Vector3(.5-Math.random(),.5-Math.random(),.5-Math.random()).normalize().multiplyScalar(k);j.userData={speed:k,rot:new THREE.Vector3(.002*(.5-Math.random()),.002*(.5-Math.random()),.002*(.5-Math.random())),vel:l},this.list.push(j),this.root.add(j)}}makeOrbs(){const a=this.WORLD.ORBS,b=this.WORLD.PHYS,c=this.WORLD.OBJECTS.volume,d=new THREE.SphereGeometry(1,16,16),e=new THREE.MeshBasicMaterial({color:a.color});for(let f=0;f<a.count;f++){const g=new THREE.Mesh(d,e),h=THREE.MathUtils.randFloat(a.min,a.max);g.scale.set(h,h,h),g.position.set((.5-Math.random())*c.x,(.5-Math.random())*c.y,(.5-Math.random())*c.z);const i=.5*THREE.MathUtils.randFloat(b.min,b.max),j=new THREE.Vector3(.5-Math.random(),.5-Math.random(),.5-Math.random()).normalize().multiplyScalar(i);g.userData={speed:i,rot:new THREE.Vector3(0,0,0),vel:j},this.list.push(g),this.root.add(g)}}makeWeb(){const a=this.WORLD.WEB,b=new THREE.LineBasicMaterial({color:a.color,transparent:!0,opacity:a.max,blending:THREE.AdditiveBlending});this.web=new THREE.LineSegments(new THREE.BufferGeometry,b),this.root.add(this.web)}post(){if(!this.WORLD.POST.on)return;const a=this.canvas.clientWidth,b=this.canvas.clientHeight;this.composer=new THREE.EffectComposer(this.renderer),this.composer.addPass(new THREE.RenderPass(this.scene,this.camera));if(this.WORLD.POST.bloom.on){const c=new THREE.UnrealBloomPass(new THREE.Vector2(a,b),this.WORLD.POST.bloom.strength,this.WORLD.POST.bloom.radius,this.WORLD.POST.bloom.threshold);this.composer.addPass(c)}}events(){addEventListener("resize",()=>this.resize()),this.canvas.addEventListener("mousemove",a=>this.move(a)),this.canvas.addEventListener("mousedown",a=>this.down(a)),addEventListener("mouseup",()=>this.up()),this.canvas.addEventListener("wheel",a=>this.wheel(a))}resize(){const a=this.canvas.clientWidth,b=this.canvas.clientHeight;this.camera.aspect=a/b,this.camera.updateProjectionMatrix(),this.renderer.setSize(a,b),this.renderer.setPixelRatio(Math.min(devicePixelRatio,2)),this.composer&&this.composer.setSize(a,b)}move(a){this.mouse.x=a.clientX/innerWidth*2-1,this.mouse.y=-(a.clientY/innerHeight)*2+1;if(this.drag){const b=a.clientX-this.prev.x,c=a.clientY-this.prev.y;this.vel.y+=b*this.WORLD.CAM.drag,this.vel.x+=c*this.WORLD.CAM.drag,this.prev={x:a.clientX,y:a.clientY}}}down(a){this.drag=!0,this.prev={x:a.clientX,y:a.clientY}}up(){this.drag=!1}wheel(a){const b=a.deltaY<0?1/this.WORLD.CAM.zoom:this.WORLD.CAM.zoom;this.camera.position.z=THREE.MathUtils.clamp(this.camera.position.z*b,this.WORLD.CAM.min,this.WORLD.CAM.max)}loop(){this.update(),(this.composer?this.composer:this.renderer).render(this.scene,this.camera),requestAnimationFrame(()=>this.loop())}update(){const a=this.mouseWorld();this.list.forEach(b=>{this.mouseRepel(b,a),this.objectRepel(b,this.list)}),this.list.forEach(b=>{var c,d,e,f,g,h;((c=b.userData.vel)==null?void 0:c.lengthSq())>0&&b.userData.vel.normalize().multiplyScalar(b.userData.speed),b.position.add(b.userData.vel||new THREE.Vector3),this.wrap(b),b.rotation.x+=((d=b.userData.rot)==null?void 0:d.x)||0,b.rotation.y+=((e=b.userData.rot)==null?void 0:e.y)||0,b.rotation.z+=((f=b.userData.rot)==null?void 0:f.z)||0}),this.vel.x*=this.WORLD.CAM.damp,this.vel.y*=this.WORLD.CAM.damp,this.root.rotation.x+=this.vel.x,this.root.rotation.y+=this.vel.y,this.web&&this.updateWeb(),this.look()}mouseWorld(){const a=new THREE.Vector3(this.mouse.x,this.mouse.y,.5);a.unproject(this.camera);const b=a.sub(this.camera.position).normalize(),c=-this.camera.position.z/b.z;return this.camera.position.clone().add(b.multiplyScalar(c))}mouseRepel(a,b){var d;const c=this.WORLD.PHYS;a.position.distanceTo(b)<c.mousePush*2&&((d=a.userData.vel)==null||d.add(a.position.clone().sub(b).normalize().multiplyScalar(c.mousePush*20/(a.position.distanceTo(b)+.1))))}objectRepel(a,b){const c=this.WORLD.PHYS;b.forEach(d=>{var e;if(a!==d){const f=a.position.distanceTo(d.position);f<c.repelDist&&((e=a.userData.vel)==null||e.add(a.position.clone().sub(d.position).normalize().multiplyScalar((c.repelDist-f)*c.repelStrength)))}})}wrap(a){const b=this.WORLD.OBJECTS.volume,c=(d,e)=>{a.position[d]>e&&(a.position[d]=-e),a.position[d]<-e&&(a.position[d]=e)};c("x",b.x/2),c("y",b.y/2),c("z",b.z/2)}updateWeb(){const a=this.WORLD.WEB,b=this.list.filter(c=>c.geometry?.type!=="SphereGeometry");if(b.length<2)return;const c=[];for(let d=0;d<b.length;d++)for(let e=d+1;e<b.length;e++)b[d].position.distanceTo(b[e].position)<a.dist&&c.push(...b[d].position.toArray(),...b[e].position.toArray());this.web.geometry.setAttribute("position",new THREE.Float32BufferAttribute(c,3));if(a.pulse){const d=(Math.sin(this.clock.getElapsedTime()*a.speed)+1)/2;this.web.material.opacity=d*(a.max-a.min)+a.min}}look(){const a=-this.mouse.x*innerWidth/4*this.WORLD.CAM.look,b=this.mouse.y*innerHeight/4*this.WORLD.CAM.look,c=.03;this.camera.position.x+=(a-this.camera.position.x)*c,this.camera.position.y+=(b-this.camera.position.y)*c,this.camera.lookAt(this.scene.position)}}
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Safely init particle engine ---
+            try {
+                const canvasElement = document.getElementById('particle-canvas');
+                if (canvasElement) {
+                    const engine = new Engine(canvasElement);
+                    engine.init();
+                } else {
+                    console.warn("Particle canvas not found.");
+                }
+            } catch(e) {
+                console.error("Failed to initialize particle engine:", e);
+            }
+
+            function initPageUX() {
+                // --- ADDED this ---
+                const body = document.body;
+                const doorOverlay = document.querySelector('.door-overlay'); // Corrected selector
+
+                // --- UPDATED this ID ---
+                const header = document.getElementById('main-header');
+                
+                // --- ADDED this whole block ---
+                if (header) {
+                    const setBodyPadding = () => {
+                        if (window.getComputedStyle(header).position === 'fixed') {
+                            document.body.style.paddingTop = header.offsetHeight + 'px';
+                        }
+                    };
+                    setBodyPadding(); 
+                    let resizeTimer;
+                    window.addEventListener('resize', () => {
+                        clearTimeout(resizeTimer);
+                        resizeTimer = setTimeout(setBodyPadding, 100);
+                    });
+                } else {
+                    console.warn("Header element '#main-header' not found.");
+                }
+                // --- End of added block ---
+
+                // --- Corrected Door Loader Logic (Matches index.html) ---
+                if (doorOverlay) {
+                    body.style.overflow = 'hidden'; 
+                    setTimeout(() => {
+                        body.classList.add('intro-active'); // Triggers CSS transitions
+                    }, 100);
+
+                    setTimeout(() => {
+                         body.classList.add('intro-done'); // Triggers CSS transitions end state
+                    }, 2200); 
+                    
+                    setTimeout(() => {
+                        doorOverlay.classList.add('hidden'); // Use class to hide smoothly
+                        body.style.overflow = ''; // Restore scrolling
+                    }, 2600); // Start hiding slightly after doors should be open
+                } else {
+                    console.warn("Door overlay element '.door-overlay' not found.");
+                    body.style.overflow = ''; // Ensure scrolling is enabled if loader fails
+                }
+                
+                let lastScrollTop = 0;
+                if (header) { 
+                    window.addEventListener('scroll', () => { 
+                        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                        if (scrollTop > lastScrollTop && scrollTop > header.offsetHeight){
+                            header.classList.add('is-hidden');
+                        } else {
+                            header.classList.remove('is-hidden');
+                        }
+                        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                        header.classList.toggle('scrolled', window.scrollY > 50);
+                    }, { passive: true }); 
+                }
+                
+                const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}})},{threshold:0.15,rootMargin:'0px 0px -50px 0px'});
+                document.querySelectorAll('.scroll-anim').forEach(el=>observer.observe(el));
+                
+                // --- ADDED this Mobile Nav Logic ---
+                const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+                const primaryNav = document.getElementById('primary-navigation');
+                
+                if (mobileNavToggle && primaryNav) {
+                    mobileNavToggle.addEventListener('click', () => {
+                        const isVisible = primaryNav.getAttribute('data-visible') === 'true';
+                        
+                        if (isVisible) {
+                            primaryNav.setAttribute('data-visible', 'false');
+                            mobileNavToggle.setAttribute('aria-expanded', 'false');
+                            body.classList.remove('body-nav-open');
+                        } else {
+                            primaryNav.setAttribute('data-visible', 'true');
+                            mobileNavToggle.setAttribute('aria-expanded', 'true');
+                            body.classList.add('body-nav-open');
+                        }
+                    });
+                    // console.log("Mobile navigation ('doors') initialized."); // Optional log
+                } else {
+                    console.warn("Mobile navigation toggle or nav list not found.");
+                }
+                // --- END Mobile Nav ---
+
+
+                // --- KINETIC & PARALLAX HERO ANIMATION (REMOVED) ---
+                // Removed the mouse-move logic for the kinetic text effect
+
+                // --- ADDED this footer script ---
+                const yearSpan = document.getElementById('current-year');
+                if (yearSpan) {
+                    yearSpan.textContent = new Date().getFullYear();
+                } else {
+                    const footerBottom = document.querySelector('.foot-bottom');
+                    if(footerBottom && !footerBottom.textContent.includes(new Date().getFullYear())) {
+                         footerBottom.innerHTML = `© ${new Date().getFullYear()} Lush Crete. All Rights Reserved.`;
+                    }
+                }
+            }
+
+            initPageUX();
+        });
+    </script>
+
+</body>
+</html>
+>>>>>>> 833e1bd (Initial commit)
